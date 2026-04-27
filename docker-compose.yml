@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: discs-chooser-postgres
+    restart: unless-stopped
+    ports:
+      - "${DB_PORT:-5437}:5432"
+    environment:
+      POSTGRES_USER: ${DB_USER:-discs}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-discs}
+      POSTGRES_DB: ${DB_NAME:-discs_chooser}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-discs} -d ${DB_NAME:-discs_chooser}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-data:
