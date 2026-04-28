@@ -1,3 +1,4 @@
+import * as stylex from "@stylexjs/stylex";
 import {
   isRouteErrorResponse,
   Links,
@@ -60,14 +61,28 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className="pt-16 p-4 container mx-auto">
+    <main {...stylex.props(styles.errorMain)}>
       <h1>{message}</h1>
       <p>{details}</p>
       {stack && (
-        <pre className="w-full p-4 overflow-x-auto">
+        <pre {...stylex.props(styles.errorStack)}>
           <code>{stack}</code>
         </pre>
       )}
     </main>
   );
 }
+
+const styles = stylex.create({
+  errorMain: {
+    paddingTop: 64,
+    padding: 16,
+    maxWidth: 1024,
+    marginInline: "auto",
+  },
+  errorStack: {
+    width: "100%",
+    padding: 16,
+    overflowX: "auto",
+  },
+});

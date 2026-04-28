@@ -25,6 +25,7 @@
   "dependencies": {
     "@react-router/node": "7.14.0",
     "@react-router/serve": "7.14.0",
+    "@stylexjs/stylex": "^0.18.3",
     "isbot": "^5.1.36",
     "kysely": "^0.28.16",
     "openai": "^6.34.0",
@@ -36,7 +37,8 @@
   "devDependencies": {
     "@eslint/js": "^9.18.0",
     "@react-router/dev": "7.14.0",
-    "@tailwindcss/vite": "^4.2.2",
+    "@stylexjs/eslint-plugin": "^0.18.3",
+    "@stylexjs/unplugin": "^0.18.3",
     "@types/node": "^22",
     "@types/pg": "^8.20.0",
     "@types/react": "^19.2.14",
@@ -48,7 +50,6 @@
     "eslint-plugin-react-hooks": "^5.1.0",
     "globals": "^15.14.0",
     "prettier": "^3.4.2",
-    "tailwindcss": "^4.2.2",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.21.0",

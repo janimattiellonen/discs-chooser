@@ -1,9 +1,9 @@
 import { reactRouter } from "@react-router/dev/vite";
-import tailwindcss from "@tailwindcss/vite";
+import stylex from "@stylexjs/unplugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  plugins: [tailwindcss(), reactRouter()],
+  plugins: [stylex.vite({ useCSSLayers: true }), reactRouter()],
   resolve: {
     tsconfigPaths: true,
   },

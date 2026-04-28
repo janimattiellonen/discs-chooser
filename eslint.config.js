@@ -3,6 +3,7 @@ import tseslint from "typescript-eslint";
 import reactPlugin from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import jsxA11y from "eslint-plugin-jsx-a11y";
+import stylexPlugin from "@stylexjs/eslint-plugin";
 import prettierConfig from "eslint-config-prettier";
 import globals from "globals";
 
@@ -32,6 +33,7 @@ export default tseslint.config(
       react: reactPlugin,
       "react-hooks": reactHooks,
       "jsx-a11y": jsxA11y,
+      "@stylexjs": stylexPlugin,
     },
     rules: {
       ...reactPlugin.configs.recommended.rules,
@@ -47,6 +49,13 @@ export default tseslint.config(
           caughtErrorsIgnorePattern: "^_",
         },
       ],
+      "@stylexjs/valid-styles": "error",
+      "@stylexjs/no-conflicting-props": "error",
+      "@stylexjs/no-nonstandard-styles": "error",
+      "@stylexjs/no-legacy-contextual-styles": "error",
+      "@stylexjs/no-lookahead-selectors": "error",
+      "@stylexjs/valid-shorthands": "warn",
+      "@stylexjs/no-unused": "warn",
     },
   },
   prettierConfig,
