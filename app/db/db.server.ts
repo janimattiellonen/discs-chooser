@@ -1,7 +1,9 @@
 import { Kysely, PostgresDialect } from 'kysely';
-import { Pool } from 'pg';
+import { Pool, types } from 'pg';
 
 import type { Database } from './types';
+
+types.setTypeParser(types.builtins.NUMERIC, parseFloat);
 
 const pool = new Pool({
   host: process.env.DB_HOST ?? 'localhost',
