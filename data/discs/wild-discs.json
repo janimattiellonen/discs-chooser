@@ -1,0 +1,24 @@
+{
+  "manufacturer": "Wild Discs",
+  "plastics": [
+    "Lava",
+    "Lava Flare",
+    "Landslide",
+    "Meteor",
+    "Nuclear",
+    "Ozone",
+    "Quicksand",
+    "Whirlpool"
+  ],
+  "discs": [
+    { "name": "Addax", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Angler", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Great White", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Hummingbird", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Hyena", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Orca", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Sea Otter", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Tasmanian Devil", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Tasmanian Devil V2", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null }
+  ]
+}

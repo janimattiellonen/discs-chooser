@@ -1,0 +1,25 @@
+{
+  "manufacturer": "Mint Discs",
+  "plastics": ["Apex", "Eternal", "Nocturnal", "Recycled", "Royal", "Sublime"],
+  "discs": [
+    { "name": "Alpha", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Bobcat", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Bullet", "type": "Distance driver", "speed": 12, "glide": 6, "turn": -1, "fade": 2 },
+    { "name": "Diamondback", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Freetail", "type": "Fairway driver", "speed": 7, "glide": 5, "turn": -1, "fade": 1 },
+    { "name": "Goat", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Grackle", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Idol", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Jackalope", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Lasso", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Lobster", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Longhorn", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Mustang", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Phoenix", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Pickle", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Profit", "type": "Putter", "speed": 3, "glide": 3, "turn": 0, "fade": 2 },
+    { "name": "Salamander", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Taco", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "UFO", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null }
+  ]
+}

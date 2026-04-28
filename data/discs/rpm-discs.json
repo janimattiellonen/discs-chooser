@@ -1,0 +1,31 @@
+{
+  "manufacturer": "RPM Discs",
+  "plastics": [
+    "Or-ion",
+    "Atomic",
+    "Cosmic",
+    "Glow",
+    "Magma",
+    "Magma Soft",
+    "Platinum",
+    "Strata"
+  ],
+  "discs": [
+    { "name": "Huia", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Kahu", "type": "Fairway driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Kahu OS", "type": "Fairway driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Kahu XG", "type": "Fairway driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Kea", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Kiwi", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Kotare", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Kotuku", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Pekapeka", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Piwakawaka", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Ruru", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Takapu", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Taniwha", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Tara Iti", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "TeMoko", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Tui", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null }
+  ]
+}

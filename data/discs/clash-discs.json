@@ -1,0 +1,31 @@
+{
+  "manufacturer": "Clash Discs",
+  "plastics": ["Hardy", "Planty", "Softy", "Steady", "Sunny", "Tone"],
+  "discs": [
+    { "name": "Almond", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Barley", "type": "Fairway driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Berry", "type": "Midrange", "speed": 5, "glide": 5, "turn": -1, "fade": 1 },
+    { "name": "Butter", "type": "Putter", "speed": 2, "glide": 3, "turn": 0, "fade": 1 },
+    { "name": "Candy", "type": "Putter", "speed": 3, "glide": 3, "turn": -1, "fade": 1 },
+    { "name": "Cherry", "type": "Midrange", "speed": 5, "glide": 5, "turn": -2, "fade": 1 },
+    { "name": "Cinnamon", "type": "Fairway driver", "speed": 9, "glide": 5, "turn": -1.5, "fade": 2 },
+    { "name": "Cookie", "type": "Fairway driver", "speed": 7, "glide": 5, "turn": 0, "fade": 2 },
+    { "name": "Fudge", "type": "Putter", "speed": 2, "glide": 3, "turn": 0, "fade": 2 },
+    { "name": "Ginger", "type": "Fairway driver", "speed": 9, "glide": 4, "turn": 0, "fade": 2 },
+    { "name": "Guava", "type": "Midrange", "speed": 5, "glide": 5, "turn": 0, "fade": 2 },
+    { "name": "Lotus", "type": "Fairway driver", "speed": 8, "glide": 5, "turn": -1, "fade": 2 },
+    { "name": "Mango", "type": "Midrange", "speed": 5, "glide": 4, "turn": 0, "fade": 4 },
+    { "name": "Millet", "type": "Fairway driver", "speed": 7, "glide": 6, "turn": -3, "fade": 1 },
+    { "name": "Mint", "type": "Putter", "speed": 4, "glide": 3, "turn": 0, "fade": 3 },
+    { "name": "Peach", "type": "Midrange", "speed": 4, "glide": 5, "turn": -2, "fade": 1 },
+    { "name": "Pepper", "type": "Fairway driver", "speed": 11, "glide": 5, "turn": 0, "fade": 4 },
+    { "name": "Peppermint", "type": "Putter", "speed": 4, "glide": 2, "turn": 0, "fade": 4 },
+    { "name": "Popcorn", "type": "Putter", "speed": 3, "glide": 3, "turn": 0, "fade": 1 },
+    { "name": "Sage", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Salt", "type": "Fairway driver", "speed": 12, "glide": 5, "turn": -1, "fade": 3 },
+    { "name": "Soda", "type": "Fairway driver", "speed": 7, "glide": 5, "turn": -2, "fade": 2 },
+    { "name": "Spice", "type": "Fairway driver", "speed": 10, "glide": 4, "turn": 0, "fade": 4 },
+    { "name": "Vanilla", "type": "Fairway driver", "speed": 11, "glide": 6, "turn": -2, "fade": 1 },
+    { "name": "Wild Honey", "type": "Fairway driver", "speed": 12, "glide": 5, "turn": -2, "fade": 2 }
+  ]
+}

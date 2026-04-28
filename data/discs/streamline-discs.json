@@ -1,0 +1,32 @@
+{
+  "manufacturer": "Streamline Discs",
+  "plastics": [
+    "Cosmic Electron",
+    "Cosmic Neutron",
+    "Eclipse",
+    "Electron",
+    "Electron Firm",
+    "Electron Soft",
+    "Neutron",
+    "Plasma",
+    "Proton"
+  ],
+  "discs": [
+    { "name": "Ascend", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Boost", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Drift", "type": "Fairway driver", "speed": 6, "glide": 5, "turn": -2, "fade": 1 },
+    { "name": "Echo", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Engine", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Flare", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Jet", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Lift", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Parachute", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Pilot", "type": "Putter", "speed": 3, "glide": 4, "turn": -1, "fade": 0 },
+    { "name": "Range", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Runway", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Shift", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Stabilizer", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Trace", "type": "Fairway driver", "speed": 7, "glide": 5, "turn": -1, "fade": 2 },
+    { "name": "Turbulence", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null }
+  ]
+}

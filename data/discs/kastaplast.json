@@ -1,0 +1,32 @@
+{
+  "manufacturer": "Kastaplast",
+  "plastics": ["K1", "K1 Glow", "K1 Soft", "K2", "K3", "K3 Hard"],
+  "discs": [
+    { "name": "Alva", "type": "Distance driver", "speed": 11, "glide": 6, "turn": -2, "fade": 2 },
+    { "name": "Berg", "type": "Putter", "speed": 1, "glide": 1, "turn": 0, "fade": 2 },
+    { "name": "Berg X", "type": "Putter", "speed": 1, "glide": 1, "turn": 0, "fade": 3 },
+    { "name": "Falk", "type": "Fairway driver", "speed": 7, "glide": 5, "turn": -1, "fade": 1 },
+    { "name": "Gote", "type": "Midrange", "speed": 4, "glide": 5, "turn": 0, "fade": 1 },
+    { "name": "Grym", "type": "Distance driver", "speed": 12, "glide": 5, "turn": -1, "fade": 3 },
+    { "name": "Grym X", "type": "Distance driver", "speed": 12, "glide": 5, "turn": 0, "fade": 4 },
+    { "name": "Guld", "type": "Distance driver", "speed": 13, "glide": 5, "turn": -0.5, "fade": 3 },
+    { "name": "Idog", "type": "Fairway driver", "speed": 7, "glide": 5, "turn": 0.5, "fade": 2 },
+    { "name": "Impa", "type": "Distance driver", "speed": 11, "glide": 6, "turn": -4, "fade": 1 },
+    { "name": "Järn", "type": "Midrange", "speed": 5, "glide": 4, "turn": 0, "fade": 3 },
+    { "name": "Kaxe", "type": "Midrange", "speed": 6, "glide": 5, "turn": -1, "fade": 1 },
+    { "name": "Kaxe Z", "type": "Midrange", "speed": 6, "glide": 5, "turn": 0, "fade": 2 },
+    { "name": "Krut", "type": "Distance driver", "speed": 9, "glide": 5, "turn": -1, "fade": 2 },
+    { "name": "Lots", "type": "Fairway driver", "speed": 9, "glide": 5, "turn": -1, "fade": 2 },
+    { "name": "Malm", "type": "Fairway driver", "speed": 10, "glide": 4, "turn": 0, "fade": 2.5 },
+    { "name": "Nord", "type": "Midrange", "speed": 5, "glide": 4, "turn": 0, "fade": 3 },
+    { "name": "Rask", "type": "Distance driver", "speed": 14, "glide": 3, "turn": 0, "fade": 4 },
+    { "name": "Reko", "type": "Putter", "speed": 3, "glide": 3, "turn": 0, "fade": 1 },
+    { "name": "Reko X", "type": "Putter", "speed": 3, "glide": 3, "turn": 0, "fade": 2 },
+    { "name": "Stal", "type": "Fairway driver", "speed": 8, "glide": 4, "turn": 0, "fade": 3 },
+    { "name": "Sten", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Stig", "type": "Midrange", "speed": 6, "glide": 5, "turn": -2, "fade": 1 },
+    { "name": "Svea", "type": "Midrange", "speed": 5, "glide": 6, "turn": -1, "fade": 0 },
+    { "name": "Tuff", "type": "Putter", "speed": 3, "glide": 4, "turn": 0, "fade": 2 },
+    { "name": "Vass", "type": "Distance driver", "speed": 12, "glide": 5, "turn": -1.5, "fade": 2 }
+  ]
+}

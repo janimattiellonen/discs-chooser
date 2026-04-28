@@ -1,0 +1,34 @@
+{
+  "manufacturer": "Thought Space Athletics",
+  "plastics": [
+    "Aura",
+    "Ethos",
+    "Ethereal",
+    "Glow",
+    "Nebula Aura",
+    "Nebula Ethereal",
+    "Nerve"
+  ],
+  "discs": [
+    { "name": "Alter", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Animus", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Coalesce", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Construct", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Crux", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Expanse", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Mana", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Mantra", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Muse", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Nuance", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Omen", "type": "Fairway driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Pathfinder", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Persona", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Pneuma", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Praxis", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Requiem", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Synapse", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Temple", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Vessel", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Votum", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null }
+  ]
+}

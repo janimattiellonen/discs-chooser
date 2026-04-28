@@ -1,0 +1,25 @@
+{
+  "manufacturer": "EV-7",
+  "plastics": [
+    "Deluxe Blend",
+    "Eon Glow",
+    "OG Base",
+    "OG Eco",
+    "OG Firm",
+    "OG Glow",
+    "OG Medium",
+    "OG Premium",
+    "OG Soft"
+  ],
+  "discs": [
+    { "name": "Agera", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Lid", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Mobius", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Ouro Boros", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Penrose", "type": "Putter", "speed": 2, "glide": 4, "turn": 0, "fade": 1 },
+    { "name": "Phi", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Telos", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Yang", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Yin", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null }
+  ]
+}
