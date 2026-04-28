@@ -24,6 +24,41 @@ Install the dependencies:
 npm install
 ```
 
+### Database
+
+The app uses PostgreSQL in Docker. Defaults work out of the box (`localhost:5437`, user `discs`, password `discs`, database `discs_chooser`). To override anything, copy `.env.example` to `.env` and edit.
+
+Quick start:
+
+```bash
+npm run db:up        # start the postgres container
+npm run db:migrate   # apply all migrations
+npm run db:seed      # (optional) seed manufacturers/plastics/discs from data/discs/
+```
+
+Available scripts:
+
+| Script | Description |
+| --- | --- |
+| `npm run db:up` | Start the PostgreSQL container |
+| `npm run db:down` | Stop the container (data persists in a named volume) |
+| `npm run db:migrate` | Apply pending migrations |
+| `npm run db:migrate:rollback` | Roll back the latest migration |
+| `npm run db:seed` | Truncate and reseed `manufacturers` / `plastics` / `discs` from `data/discs/*.json` |
+| `npm run db:seed:sql` | Print the generated seed SQL to stdout (does not touch the DB) |
+
+Direct database access:
+
+```bash
+# psql via the running container
+docker exec -it discs-chooser-postgres psql -U discs -d discs_chooser
+
+# or from the host (requires a local psql client)
+psql -h localhost -p 5437 -U discs -d discs_chooser
+```
+
+Migrations live in `app/db/migrations/` and are written using Kysely's raw `sql` template tag. To add one, create `NNNN_describe_change.ts` exporting `up`/`down` and run `npm run db:migrate`.
+
 ### Development
 
 Start the development server with HMR:
