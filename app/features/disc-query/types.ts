@@ -41,3 +41,11 @@ export interface PlasticMatch {
   name: string;
   manufacturer: string;
 }
+
+export interface AskResult {
+  filters: DiscFilters;
+  discs: DiscMatch[];
+  plastics: PlasticMatch[];
+  fallbackUsed: boolean;
+  answer: string;
+}

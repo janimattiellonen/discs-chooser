@@ -6,15 +6,9 @@ import { extractFilters } from './extractFilters.server';
 import { queryDiscs } from './queryDiscs.server';
 import { queryDiscsByName } from './queryDiscsByName.server';
 import { queryAllPlastics, queryPlasticsByTier } from './queryPlastics.server';
-import type { DiscFilters, DiscMatch, PlasticMatch } from './types';
+import type { AskResult, DiscMatch, PlasticMatch } from './types';
 
-export interface AskResult {
-  filters: DiscFilters;
-  discs: DiscMatch[];
-  plastics: PlasticMatch[];
-  fallbackUsed: boolean;
-  answer: string;
-}
+export type { AskResult };
 
 export async function askAboutDiscs(
   db: Kysely<Database>,
