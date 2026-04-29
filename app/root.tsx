@@ -20,7 +20,7 @@ export const links: Route.LinksFunction = () => [
   },
   {
     rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
+    href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,100..900,30..100;1,9..144,100..900,30..100&family=JetBrains+Mono:wght@400;500;600&display=swap",
   },
 ];
 
@@ -32,6 +32,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
+        {import.meta.env.DEV && (
+          <>
+            <link rel="stylesheet" href="/virtual:stylex.css" />
+            <script
+              type="module"
+              dangerouslySetInnerHTML={{
+                __html: "import('virtual:stylex:runtime');",
+              }}
+            />
+          </>
+        )}
       </head>
       <body>
         {children}
