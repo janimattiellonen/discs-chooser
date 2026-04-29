@@ -40,3 +40,6 @@ Create project in /Users/janimattiellonen/Documents/Development/disc-chooser
 
 First target is to have a working initail setup with Lint and typecheck passing and the code formatted with Prettier and the app runnin on port 5111.
 
+# Stylex
+
+Install and configure Stylex. 
