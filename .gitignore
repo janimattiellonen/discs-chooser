@@ -8,3 +8,6 @@
 
 # JetBrains IDEs
 /.idea/
+
+# Server logs
+/logs/

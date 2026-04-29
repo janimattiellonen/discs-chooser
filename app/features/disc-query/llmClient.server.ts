@@ -3,6 +3,16 @@ import OpenAI from 'openai';
 const baseURL = process.env.GROQ_BASE_URL ?? 'https://api.groq.com/openai/v1';
 const model = process.env.GROQ_MODEL ?? 'llama-3.3-70b-versatile';
 
+export class LlmError extends Error {
+  readonly status: number | undefined;
+
+  constructor(message: string, status: number | undefined) {
+    super(message);
+    this.name = 'LlmError';
+    this.status = status;
+  }
+}
+
 let cachedClient: OpenAI | null = null;
 
 function getClient(): OpenAI {
@@ -27,15 +37,23 @@ export interface ChatParams {
 export async function chatComplete(params: ChatParams): Promise<string> {
   const { systemPrompt, userMessage, jsonMode = false, temperature = 0.2 } = params;
 
-  const completion = await getClient().chat.completions.create({
-    model,
-    temperature,
-    messages: [
-      { role: 'system', content: systemPrompt },
-      { role: 'user', content: userMessage },
-    ],
-    ...(jsonMode ? { response_format: { type: 'json_object' as const } } : {}),
-  });
+  let completion;
+  try {
+    completion = await getClient().chat.completions.create({
+      model,
+      temperature,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userMessage },
+      ],
+      ...(jsonMode ? { response_format: { type: 'json_object' as const } } : {}),
+    });
+  } catch (error) {
+    if (error instanceof OpenAI.APIError) {
+      throw new LlmError(error.message, error.status);
+    }
+    throw error;
+  }
 
   const content = completion.choices[0]?.message.content;
   if (content === null || content === undefined || content === '') {
