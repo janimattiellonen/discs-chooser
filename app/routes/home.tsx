@@ -14,8 +14,7 @@ export function meta(_args: Route.MetaArgs) {
 }
 
 export async function action({ request }: Route.ActionArgs) {
-  const formData = await request.formData();
-  return submitDiscQuery(formData);
+  return submitDiscQuery(request);
 }
 
 export default function Home() {

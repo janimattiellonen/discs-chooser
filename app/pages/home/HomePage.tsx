@@ -1,52 +1,112 @@
 import * as stylex from '@stylexjs/stylex';
+import { useEffect, useRef, useState } from 'react';
 import { useFetcher } from 'react-router';
 
-import {
-  QUESTION_FIELD,
-  type DiscQueryActionResult,
-} from '../../features/disc-query/discQueryAction';
+import type { ChatMessage } from '../../features/disc-query/chat';
+import type { DiscQueryActionResult } from '../../features/disc-query/discQueryAction';
+import type { AskResult } from '../../features/disc-query/types';
 import { Button } from '../../ui/Button';
 import { Textarea } from '../../ui/Textarea';
-import { QueryResult } from './QueryResult';
+import { Conversation } from './Conversation';
 
 const EXAMPLE_QUERY =
   'Suggest me an overstable fairway driver in premium plastic for headwind shots around 250 ft. I throw forehand and prefer something stable to slightly overstable.';
 
+const FOLLOWUP_PLACEHOLDER =
+  'Ask a follow-up — e.g. "more understable" or "what about Star plastic?"';
+
 export function HomePage() {
   const fetcher = useFetcher<DiscQueryActionResult>();
   const isSubmitting = fetcher.state !== 'idle';
-  const data = fetcher.data;
+
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [latestResult, setLatestResult] = useState<AskResult | null>(null);
+  const [pendingQuestion, setPendingQuestion] = useState<string | null>(null);
+  const lastDataRef = useRef<DiscQueryActionResult | undefined>(undefined);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    if (fetcher.state !== 'idle') return;
+    if (fetcher.data === undefined) return;
+    if (fetcher.data === lastDataRef.current) return;
+    lastDataRef.current = fetcher.data;
+
+    if (fetcher.data.ok && pendingQuestion !== null) {
+      const userTurn: ChatMessage = { role: 'user', content: pendingQuestion };
+      const assistantTurn: ChatMessage = {
+        role: 'assistant',
+        content: fetcher.data.result.answer,
+      };
+      setMessages((prev) => [...prev, userTurn, assistantTurn]);
+      setLatestResult(fetcher.data.result);
+      formRef.current?.reset();
+    }
+    setPendingQuestion(null);
+  }, [fetcher.state, fetcher.data, pendingQuestion]);
+
+  const visibleMessages =
+    pendingQuestion !== null
+      ? [...messages, { role: 'user' as const, content: pendingQuestion }]
+      : messages;
+
+  const errorMessage =
+    fetcher.data && !fetcher.data.ok ? fetcher.data.error : null;
+
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    const formData = new FormData(event.currentTarget);
+    const question = String(formData.get('question') ?? '').trim();
+    if (question.length === 0) return;
+
+    setPendingQuestion(question);
+    fetcher.submit(
+      { question, history: messages },
+      { method: 'post', encType: 'application/json' },
+    );
+  }
+
+  const hasConversation = visibleMessages.length > 0;
 
   return (
     <main {...stylex.props(styles.main)}>
-      <fetcher.Form method="post" {...stylex.props(styles.form)}>
-        <p {...stylex.props(styles.info)}>
-          Describe the shot in your own words and we&apos;ll surface discs that match.
-        </p>
+      {hasConversation && (
+        <Conversation
+          messages={visibleMessages}
+          latestResult={latestResult}
+          pending={isSubmitting}
+        />
+      )}
+
+      <form ref={formRef} onSubmit={handleSubmit} {...stylex.props(styles.form)}>
+        {!hasConversation && (
+          <p {...stylex.props(styles.info)}>
+            Describe the shot in your own words and we&apos;ll surface discs that match.
+          </p>
+        )}
 
         <Textarea
-          name={QUESTION_FIELD}
-          label="Describe your shot"
-          placeholder={EXAMPLE_QUERY}
-          rows={6}
+          name="question"
+          label={hasConversation ? 'Ask a follow-up' : 'Describe your shot'}
+          placeholder={hasConversation ? FOLLOWUP_PLACEHOLDER : EXAMPLE_QUERY}
+          rows={hasConversation ? 3 : 6}
           disabled={isSubmitting}
           required
         />
 
-        {data && !data.ok && (
+        {errorMessage !== null && (
           <p {...stylex.props(styles.error)} role="alert">
-            {data.error}
+            {errorMessage}
           </p>
         )}
 
         <div {...stylex.props(styles.actions)}>
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'Searching…' : 'Submit query'}
+            {isSubmitting ? 'Searching…' : hasConversation ? 'Ask' : 'Submit query'}
           </Button>
         </div>
-      </fetcher.Form>
-
-      {data?.ok && <QueryResult result={data.result} />}
+      </form>
     </main>
   );
 }

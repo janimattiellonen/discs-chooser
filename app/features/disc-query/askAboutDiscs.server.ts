@@ -2,19 +2,28 @@ import type { Kysely } from 'kysely';
 
 import type { Database } from '../../db/types';
 import { answerQuestion } from './answerQuestion.server';
+import type { ChatMessage } from './chat';
 import { extractFilters } from './extractFilters.server';
 import { queryDiscs } from './queryDiscs.server';
 import { queryDiscsByName } from './queryDiscsByName.server';
 import { queryAllPlastics, queryPlasticsByTier } from './queryPlastics.server';
-import type { AskResult, DiscMatch, PlasticMatch } from './types';
+import type { AskResult, DiscFilters, DiscMatch, PlasticMatch } from './types';
 
 export type { AskResult };
+
+function normalizeFilters(filters: DiscFilters): DiscFilters {
+  if (filters.intent === 'describe_discs' && filters.disc_names === null) {
+    return { ...filters, intent: 'recommend_discs' };
+  }
+  return filters;
+}
 
 export async function askAboutDiscs(
   db: Kysely<Database>,
   userMessage: string,
+  history: ChatMessage[] = [],
 ): Promise<AskResult> {
-  const filters = await extractFilters(userMessage);
+  const filters = normalizeFilters(await extractFilters(userMessage, history));
 
   let discs: DiscMatch[] = [];
   let plastics: PlasticMatch[] = [];
@@ -31,13 +40,11 @@ export async function askAboutDiscs(
         plastics = await queryAllPlastics(db, filters.manufacturer);
       }
     }
-  } else if (filters.intent === 'describe_discs') {
-    if (filters.disc_names !== null) {
-      discs = await queryDiscsByName(db, {
-        names: filters.disc_names,
-        manufacturer: filters.manufacturer,
-      });
-    }
+  } else if (filters.intent === 'describe_discs' && filters.disc_names !== null) {
+    discs = await queryDiscsByName(db, {
+      names: filters.disc_names,
+      manufacturer: filters.manufacturer,
+    });
   } else {
     discs = await queryDiscs(db, { filters });
     if (
@@ -59,6 +66,7 @@ export async function askAboutDiscs(
   const answer = await answerQuestion({
     intent: filters.intent,
     userMessage,
+    history,
     discs,
     plastics,
     fallbackUsed,

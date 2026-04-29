@@ -1,3 +1,4 @@
+import type { ChatMessage } from './chat';
 import { chatComplete } from './llmClient.server';
 import { PLASTICS_KNOWLEDGE } from './plasticsKnowledge';
 import type { DiscMatch, PlasticMatch, QueryIntent } from './types';
@@ -29,6 +30,7 @@ ${PLASTICS_KNOWLEDGE}`;
 export interface AnswerQuestionParams {
   intent: QueryIntent;
   userMessage: string;
+  history: ChatMessage[];
   discs: DiscMatch[];
   plastics: PlasticMatch[];
   fallbackUsed: boolean;
@@ -50,7 +52,7 @@ function formatPlastics(plastics: PlasticMatch[]): string {
 }
 
 export async function answerQuestion(params: AnswerQuestionParams): Promise<string> {
-  const { intent, userMessage, discs, plastics, fallbackUsed } = params;
+  const { intent, userMessage, history, discs, plastics, fallbackUsed } = params;
 
   const context = `INTENT: ${intent}
 
@@ -70,6 +72,7 @@ ${userMessage}`;
   return chatComplete({
     systemPrompt: SYSTEM_PROMPT,
     userMessage: context,
+    history,
     temperature: 0.4,
   });
 }

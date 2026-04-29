@@ -19,6 +19,12 @@ export interface DiscFilters {
   disc_names: string[] | null;
   speed_min: number | null;
   speed_max: number | null;
+  glide_min: number | null;
+  glide_max: number | null;
+  turn_min: number | null;
+  turn_max: number | null;
+  fade_min: number | null;
+  fade_max: number | null;
   category: DiscType | null;
   stability: Stability | null;
   plastic_tier: PlasticTier | null;

@@ -1,5 +1,7 @@
 import OpenAI from 'openai';
 
+import type { ChatMessage } from './chat';
+
 const baseURL = process.env.GROQ_BASE_URL ?? 'https://api.groq.com/openai/v1';
 const model = process.env.GROQ_MODEL ?? 'llama-3.3-70b-versatile';
 
@@ -30,12 +32,19 @@ function getClient(): OpenAI {
 export interface ChatParams {
   systemPrompt: string;
   userMessage: string;
+  history?: ChatMessage[];
   jsonMode?: boolean;
   temperature?: number;
 }
 
 export async function chatComplete(params: ChatParams): Promise<string> {
-  const { systemPrompt, userMessage, jsonMode = false, temperature = 0.2 } = params;
+  const {
+    systemPrompt,
+    userMessage,
+    history = [],
+    jsonMode = false,
+    temperature = 0.2,
+  } = params;
 
   let completion;
   try {
@@ -44,6 +53,7 @@ export async function chatComplete(params: ChatParams): Promise<string> {
       temperature,
       messages: [
         { role: 'system', content: systemPrompt },
+        ...history.map((m) => ({ role: m.role, content: m.content })),
         { role: 'user', content: userMessage },
       ],
       ...(jsonMode ? { response_format: { type: 'json_object' as const } } : {}),

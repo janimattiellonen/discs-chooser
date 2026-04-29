@@ -1,5 +1,6 @@
 import type { DiscType } from '../../db/types';
 
+import type { ChatMessage } from './chat';
 import { chatComplete } from './llmClient.server';
 import type {
   DiscFilters,
@@ -19,6 +20,12 @@ SCHEMA (all fields required; use null when the user did not specify):
   "disc_names":    string[] | null,
   "speed_min":     number | null,
   "speed_max":     number | null,
+  "glide_min":     number | null,
+  "glide_max":     number | null,
+  "turn_min":      number | null,
+  "turn_max":      number | null,
+  "fade_min":      number | null,
+  "fade_max":      number | null,
   "category":      "putter" | "midrange" | "fairway_driver" | "distance_driver" | null,
   "stability":     "overstable" | "stable" | "understable" | null,
   "plastic_tier":  "baseline" | "premium" | "special" | null,
@@ -37,6 +44,11 @@ INTENT CLASSIFICATION (always set):
   ones.
   Examples: "Which is more overstable, Mako3 or Roc3?", "Tell me about the Innova
   Destroyer", "Compare the Buzzz and the Mako3"
+  IMPORTANT: only use describe_discs when the user names a specific disc MODEL.
+  Asking about a category or manufacturer broadly ("What Innova fairway drivers do
+  you know about?", "Tell me about Discmania midranges", "What putters does MVP
+  make?") is recommend_discs, not describe_discs — set disc_names to null and
+  populate manufacturer/category instead.
 - "describe_plastics": the user is asking ABOUT plastics — what plastics a manufacturer
   offers, plastic pros/cons, plastic comparisons, which plastic to choose. The primary
   subject is plastics, not specific disc models.
@@ -85,10 +97,22 @@ Plastic:
   Named line ("Star", "Champion", "S-line", "Opto")   → plastic_line: <exact name>
                                                         (set plastic_tier: null in this case)
 
+Numeric flight-number ranges (glide, turn, fade — values come in 0.5 increments):
+  "_min" / "_max" bounds are INCLUSIVE.
+  Map common phrasings like this:
+    "fade less than 3" / "fade below 3"     → fade_max: 2.5
+    "fade up to 3" / "fade of 3 or less"    → fade_max: 3
+    "fade more than 2" / "fade above 2"     → fade_min: 2.5
+    "fade at least 2" / "fade of 2 or more" → fade_min: 2
+    "fade between 1 and 3"                  → fade_min: 1, fade_max: 3
+    "fade exactly 2"                        → fade_min: 2, fade_max: 2
+  Same pattern for turn_min/turn_max and glide_min/glide_max.
+  Speed bounds (speed_min/speed_max) are also inclusive but are integers.
+
 Quantity:
   "a couple"          → limit: 2
   "a few"             → limit: 3
-  unspecified / "some" → limit: 5
+  unspecified / "some" → limit: 10
 
 Manufacturer canonical names:
   "Latitude 64°" (with degree sign), "Discmania", "Innova", "Dynamic Discs",
@@ -111,31 +135,37 @@ User: "I like Innova discs. Suggest a couple of slow discs suitable for beginner
 Output: {"intent":"recommend_discs","manufacturer":"Innova","disc_names":null,"speed_min":null,"speed_max":5,"category":null,"stability":null,"plastic_tier":"premium","plastic_line":null,"use_case":"beginner","limit":2}
 
 User: "What's a good slow beginner fairway disc from Innova?"
-Output: {"intent":"recommend_discs","manufacturer":"Innova","disc_names":null,"speed_min":null,"speed_max":null,"category":"fairway_driver","stability":null,"plastic_tier":null,"plastic_line":null,"use_case":"beginner","limit":5}
+Output: {"intent":"recommend_discs","manufacturer":"Innova","disc_names":null,"speed_min":null,"speed_max":null,"category":"fairway_driver","stability":null,"plastic_tier":null,"plastic_line":null,"use_case":"beginner","limit":10}
 
 User: "What's a good overstable distance driver for headwind?"
-Output: {"intent":"recommend_discs","manufacturer":null,"disc_names":null,"speed_min":null,"speed_max":null,"category":"distance_driver","stability":"overstable","plastic_tier":null,"plastic_line":null,"use_case":"headwind","limit":5}
+Output: {"intent":"recommend_discs","manufacturer":null,"disc_names":null,"speed_min":null,"speed_max":null,"category":"distance_driver","stability":"overstable","plastic_tier":null,"plastic_line":null,"use_case":"headwind","limit":10}
 
 User: "Recommend a Discmania putter in S-line"
-Output: {"intent":"recommend_discs","manufacturer":"Discmania","disc_names":null,"speed_min":null,"speed_max":null,"category":"putter","stability":null,"plastic_tier":null,"plastic_line":"S-line","use_case":null,"limit":5}
+Output: {"intent":"recommend_discs","manufacturer":"Discmania","disc_names":null,"speed_min":null,"speed_max":null,"category":"putter","stability":null,"plastic_tier":null,"plastic_line":"S-line","use_case":null,"limit":10}
 
 User: "I want a speed 7 fairway driver"
-Output: {"intent":"recommend_discs","manufacturer":null,"disc_names":null,"speed_min":7,"speed_max":7,"category":"fairway_driver","stability":null,"plastic_tier":null,"plastic_line":null,"use_case":null,"limit":5}
+Output: {"intent":"recommend_discs","manufacturer":null,"disc_names":null,"speed_min":7,"speed_max":7,"category":"fairway_driver","stability":null,"plastic_tier":null,"plastic_line":null,"use_case":null,"limit":10}
 
 User: "What plastics does Discmania offer?"
-Output: {"intent":"describe_plastics","manufacturer":"Discmania","disc_names":null,"speed_min":null,"speed_max":null,"category":null,"stability":null,"plastic_tier":null,"plastic_line":null,"use_case":null,"limit":5}
+Output: {"intent":"describe_plastics","manufacturer":"Discmania","disc_names":null,"speed_min":null,"speed_max":null,"category":null,"stability":null,"plastic_tier":null,"plastic_line":null,"use_case":null,"limit":10}
 
 User: "Tell me about Innova's premium plastics"
-Output: {"intent":"describe_plastics","manufacturer":"Innova","disc_names":null,"speed_min":null,"speed_max":null,"category":null,"stability":null,"plastic_tier":"premium","plastic_line":null,"use_case":null,"limit":5}
+Output: {"intent":"describe_plastics","manufacturer":"Innova","disc_names":null,"speed_min":null,"speed_max":null,"category":null,"stability":null,"plastic_tier":"premium","plastic_line":null,"use_case":null,"limit":10}
 
 User: "Which of these two Innova discs is more overstable: Mako3 or Roc3?"
-Output: {"intent":"describe_discs","manufacturer":"Innova","disc_names":["Mako3","Roc3"],"speed_min":null,"speed_max":null,"category":null,"stability":null,"plastic_tier":null,"plastic_line":null,"use_case":null,"limit":5}
+Output: {"intent":"describe_discs","manufacturer":"Innova","disc_names":["Mako3","Roc3"],"speed_min":null,"speed_max":null,"category":null,"stability":null,"plastic_tier":null,"plastic_line":null,"use_case":null,"limit":10}
 
 User: "Tell me about the Innova Destroyer"
-Output: {"intent":"describe_discs","manufacturer":"Innova","disc_names":["Destroyer"],"speed_min":null,"speed_max":null,"category":null,"stability":null,"plastic_tier":null,"plastic_line":null,"use_case":null,"limit":5}
+Output: {"intent":"describe_discs","manufacturer":"Innova","disc_names":["Destroyer"],"speed_min":null,"speed_max":null,"category":null,"stability":null,"plastic_tier":null,"plastic_line":null,"use_case":null,"limit":10}
+
+User: "What Innova fairway drivers do you know about?"
+Output: {"intent":"recommend_discs","manufacturer":"Innova","disc_names":null,"speed_min":null,"speed_max":null,"category":"fairway_driver","stability":null,"plastic_tier":null,"plastic_line":null,"use_case":null,"limit":10}
+
+User: "Show me Innova fairway drivers with fade less than 3"
+Output: {"intent":"recommend_discs","manufacturer":"Innova","disc_names":null,"speed_min":null,"speed_max":null,"fade_max":2.5,"category":"fairway_driver","stability":null,"plastic_tier":null,"plastic_line":null,"use_case":null,"limit":10}
 
 User: "Compare the Buzzz and the Mako3"
-Output: {"intent":"describe_discs","manufacturer":null,"disc_names":["Buzzz","Mako3"],"speed_min":null,"speed_max":null,"category":null,"stability":null,"plastic_tier":null,"plastic_line":null,"use_case":null,"limit":5}`;
+Output: {"intent":"describe_discs","manufacturer":null,"disc_names":["Buzzz","Mako3"],"speed_min":null,"speed_max":null,"category":null,"stability":null,"plastic_tier":null,"plastic_line":null,"use_case":null,"limit":10}`;
 
 const VALID_CATEGORIES: ReadonlySet<DiscType> = new Set([
   'putter',
@@ -206,19 +236,29 @@ function coerceFilters(raw: unknown): DiscFilters {
     disc_names: pickStringArray(obj.disc_names),
     speed_min: pickNumber(obj.speed_min),
     speed_max: pickNumber(obj.speed_max),
+    glide_min: pickNumber(obj.glide_min),
+    glide_max: pickNumber(obj.glide_max),
+    turn_min: pickNumber(obj.turn_min),
+    turn_max: pickNumber(obj.turn_max),
+    fade_min: pickNumber(obj.fade_min),
+    fade_max: pickNumber(obj.fade_max),
     category: pickEnum<DiscType>(obj.category, VALID_CATEGORIES),
     stability: pickEnum<Stability>(obj.stability, VALID_STABILITY),
     plastic_tier: pickEnum<PlasticTier>(obj.plastic_tier, VALID_TIERS),
     plastic_line: pickString(obj.plastic_line),
     use_case: pickEnum<UseCase>(obj.use_case, VALID_USE_CASES),
-    limit: limit !== null && limit > 0 && limit <= 25 ? Math.floor(limit) : 5,
+    limit: limit !== null && limit > 0 && limit <= 25 ? Math.floor(limit) : 10,
   };
 }
 
-export async function extractFilters(userMessage: string): Promise<DiscFilters> {
+export async function extractFilters(
+  userMessage: string,
+  history: ChatMessage[] = [],
+): Promise<DiscFilters> {
   const raw = await chatComplete({
     systemPrompt: SYSTEM_PROMPT,
     userMessage,
+    history,
     jsonMode: true,
     temperature: 0,
   });

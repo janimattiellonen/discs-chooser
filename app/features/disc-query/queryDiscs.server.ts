@@ -1,4 +1,4 @@
-import type { Kysely } from 'kysely';
+import { sql, type Kysely } from 'kysely';
 
 import type { Database } from '../../db/types';
 import { STABILITY_RANGES, USE_CASE_FILTERS } from './constants';
@@ -40,6 +40,24 @@ export async function queryDiscs(
   if (filters.speed_max !== null) {
     q = q.where('d.speed', '<=', filters.speed_max);
   }
+  if (filters.glide_min !== null) {
+    q = q.where('d.glide', '>=', filters.glide_min);
+  }
+  if (filters.glide_max !== null) {
+    q = q.where('d.glide', '<=', filters.glide_max);
+  }
+  if (filters.turn_min !== null) {
+    q = q.where('d.turn', '>=', filters.turn_min);
+  }
+  if (filters.turn_max !== null) {
+    q = q.where('d.turn', '<=', filters.turn_max);
+  }
+  if (filters.fade_min !== null) {
+    q = q.where('d.fade', '>=', filters.fade_min);
+  }
+  if (filters.fade_max !== null) {
+    q = q.where('d.fade', '<=', filters.fade_max);
+  }
 
   if (!ignoreSoftFilters && filters.stability !== null) {
     const r = STABILITY_RANGES[filters.stability];
@@ -60,5 +78,5 @@ export async function queryDiscs(
     }
   }
 
-  return q.orderBy('d.name').limit(filters.limit).execute();
+  return q.orderBy(sql`random()`).limit(filters.limit).execute();
 }
