@@ -1,0 +1,23 @@
+{
+  "name": "Kiekkokingi",
+  "slug": "kiekkokingi",
+  "website_url": "https://kiekkokingi.fi",
+  "description": null,
+  "country_code": "FI",
+  "locations": [
+    {
+      "name": "Kiekkokingi Piispanristi",
+      "location_type": "physical",
+      "url": "https://kiekkokingi.fi",
+      "street_address": "Piispanristintie 1",
+      "postal_code": "20760",
+      "city": "Piispanristi",
+      "country_code": "FI",
+      "email": "info@kiekkokingi.fi",
+      "phone": "+358 44 240 4126",
+      "latitude": null,
+      "longitude": null,
+      "notes": null
+    }
+  ]
+}
