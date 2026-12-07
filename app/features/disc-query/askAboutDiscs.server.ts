@@ -7,9 +7,27 @@ import { extractFilters } from './extractFilters.server';
 import { queryDiscs } from './queryDiscs.server';
 import { queryDiscsByName } from './queryDiscsByName.server';
 import { queryAllPlastics, queryPlasticsByTier } from './queryPlastics.server';
-import type { AskResult, DiscFilters, DiscMatch, PlasticMatch } from './types';
+import { queryStores } from './queryStores.server';
+import type {
+  AskResult,
+  DiscFilters,
+  DiscMatch,
+  PlasticMatch,
+  StoreMatch,
+} from './types';
 
 export type { AskResult };
+
+const NO_STORES_ANSWER =
+  "We don't have any disc golf stores on file yet.";
+
+function buildStoresAnswer(stores: StoreMatch[]): string {
+  if (stores.length === 0) return NO_STORES_ANSWER;
+  const totalLocations = stores.reduce((sum, s) => sum + s.locations.length, 0);
+  const storeWord = stores.length === 1 ? 'store' : 'stores';
+  const locationWord = totalLocations === 1 ? 'location' : 'locations';
+  return `Here ${stores.length === 1 ? 'is' : 'are'} ${stores.length} disc golf ${storeWord} (${totalLocations} ${locationWord}). Tap a phone number to call, an email to send a message, or a map link to open Google Maps.`;
+}
 
 function normalizeFilters(filters: DiscFilters): DiscFilters {
   if (filters.intent === 'describe_discs' && filters.disc_names === null) {
@@ -27,7 +45,20 @@ export async function askAboutDiscs(
 
   let discs: DiscMatch[] = [];
   let plastics: PlasticMatch[] = [];
+  let stores: StoreMatch[] = [];
   let fallbackUsed = false;
+
+  if (filters.intent === 'find_stores') {
+    stores = await queryStores(db);
+    return {
+      filters,
+      discs,
+      plastics,
+      stores,
+      fallbackUsed,
+      answer: buildStoresAnswer(stores),
+    };
+  }
 
   if (filters.intent === 'describe_plastics') {
     if (filters.manufacturer !== null) {
@@ -72,5 +103,5 @@ export async function askAboutDiscs(
     fallbackUsed,
   });
 
-  return { filters, discs, plastics, fallbackUsed, answer };
+  return { filters, discs, plastics, stores, fallbackUsed, answer };
 }

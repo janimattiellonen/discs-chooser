@@ -1,0 +1,23 @@
+{
+  "name": "Fribbe",
+  "slug": "fribbe",
+  "website_url": "https://fribbe.fi",
+  "description": null,
+  "country_code": "FI",
+  "locations": [
+    {
+      "name": "Fribbe Karjaa",
+      "location_type": "physical",
+      "url": "https://fribbe.fi/",
+      "street_address": "Keskuskatu 26",
+      "postal_code": "10300",
+      "city": "Karjaa",
+      "country_code": "FI",
+      "email": "info@fribbe.fi",
+      "phone": null,
+      "latitude": null,
+      "longitude": null,
+      "notes": null
+    }
+  ]
+}
