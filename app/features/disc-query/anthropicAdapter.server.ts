@@ -70,6 +70,13 @@ export function createAnthropicAdapter(config: AnthropicConfig): LlmAdapter {
         );
       }
 
+      if (response.stop_reason === 'max_tokens') {
+        throw new LlmError(
+          `Claude's reply was truncated at the ${MAX_TOKENS}-token limit`,
+          undefined,
+        );
+      }
+
       const text = response.content
         .flatMap((block) => (block.type === 'text' ? [block.text] : []))
         .join('');
