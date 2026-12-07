@@ -8,6 +8,7 @@ import { queryDiscs } from './queryDiscs.server';
 import { queryDiscsByName } from './queryDiscsByName.server';
 import { queryAllPlastics, queryPlasticsByTier } from './queryPlastics.server';
 import { queryStores } from './queryStores.server';
+import { resolveManufacturer } from './resolveManufacturer.server';
 import type {
   AskResult,
   DiscFilters,
@@ -41,7 +42,14 @@ export async function askAboutDiscs(
   userMessage: string,
   history: ChatMessage[] = [],
 ): Promise<AskResult> {
-  const filters = normalizeFilters(await extractFilters(userMessage, history));
+  let filters = normalizeFilters(await extractFilters(userMessage, history));
+
+  if (filters.manufacturer !== null) {
+    const canonical = await resolveManufacturer(db, filters.manufacturer);
+    if (canonical !== null) {
+      filters = { ...filters, manufacturer: canonical };
+    }
+  }
 
   let discs: DiscMatch[] = [];
   let plastics: PlasticMatch[] = [];
