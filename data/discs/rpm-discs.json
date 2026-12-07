@@ -11,21 +11,21 @@
     "Strata"
   ],
   "discs": [
-    { "name": "Huia", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Kahu", "type": "Fairway driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Kahu OS", "type": "Fairway driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Kahu XG", "type": "Fairway driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Kea", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Kiwi", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Kotare", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Kotuku", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Pekapeka", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Piwakawaka", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Ruru", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Takapu", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
+    { "name": "Huia", "type": "Fairway driver", "speed": 7, "glide": 5, "turn": 0, "fade": 2 },
+    { "name": "Kahu", "type": "Distance driver", "speed": 13, "glide": 5, "turn": -1, "fade": 2 },
+    { "name": "Kahu OS", "type": "Distance driver", "speed": 13, "glide": 4, "turn": 0, "fade": 4 },
+    { "name": "Kahu XG", "type": "Distance driver", "speed": 13, "glide": 5, "turn": -2.5, "fade": 2 },
+    { "name": "Kea", "type": "Midrange", "speed": 4, "glide": 3, "turn": 0, "fade": 3 },
+    { "name": "Kiwi", "type": "Distance driver", "speed": 10, "glide": 4, "turn": 0, "fade": 4 },
+    { "name": "Kotare", "type": "Distance driver", "speed": 12, "glide": 5, "turn": 0, "fade": 3 },
+    { "name": "Kotuku", "type": "Midrange", "speed": 5, "glide": 5, "turn": 0, "fade": 2 },
+    { "name": "Pekapeka", "type": "Fairway driver", "speed": 9, "glide": 6, "turn": -3, "fade": 1 },
+    { "name": "Piwakawaka", "type": "Midrange", "speed": 6, "glide": 6, "turn": -3, "fade": 0 },
+    { "name": "Ruru", "type": "Putter", "speed": 2, "glide": 3, "turn": 0, "fade": 1 },
+    { "name": "Takapu", "type": "Putter", "speed": 2, "glide": 3, "turn": 0, "fade": 2 },
     { "name": "Taniwha", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Tara Iti", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "TeMoko", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Tui", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null }
+    { "name": "Tara Iti", "type": "Fairway driver", "speed": 10, "glide": 5, "turn": 0, "fade": 2 },
+    { "name": "TeMoko", "type": "Midrange", "speed": 3, "glide": 4, "turn": 0, "fade": 0 },
+    { "name": "Tui", "type": "Putter", "speed": 3, "glide": 4, "turn": -1, "fade": 0.5 }
   ]
 }

@@ -122,7 +122,7 @@
     { "name": "Valkyrie", "type": "Distance driver", "speed": 9, "glide": 4, "turn": -2, "fade": 2 },
     { "name": "VCobra", "type": "Midrange", "speed": 5, "glide": 5, "turn": -1, "fade": 2 },
     { "name": "Viking", "type": "Fairway driver", "speed": 9, "glide": 4, "turn": 0, "fade": 3 },
-    { "name": "Viper", "type": "Distance driver", "speed": 9, "glide": 4, "turn": 0, "fade": 3 },
+    { "name": "Viper", "type": "Distance driver", "speed": 6, "glide": 4, "turn": 1, "fade": 5 },
     { "name": "VRoc", "type": "Midrange", "speed": 4, "glide": 4, "turn": 0, "fade": 1 },
     { "name": "Vulcan", "type": "Distance driver", "speed": 13, "glide": 5, "turn": -4, "fade": 2 },
     { "name": "Wahoo", "type": "Fairway driver", "speed": 8, "glide": 5, "turn": -2, "fade": 1 },

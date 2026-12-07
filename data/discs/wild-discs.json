@@ -11,14 +11,14 @@
     "Whirlpool"
   ],
   "discs": [
-    { "name": "Addax", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Angler", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Great White", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Hummingbird", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Hyena", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Orca", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Sea Otter", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Tasmanian Devil", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Tasmanian Devil V2", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null }
+    { "name": "Addax", "type": "Midrange", "speed": 5, "glide": 5, "turn": 0, "fade": 1 },
+    { "name": "Angler", "type": "Midrange", "speed": 4, "glide": 3, "turn": 0, "fade": 3 },
+    { "name": "Great White", "type": "Distance driver", "speed": 13, "glide": 5, "turn": -1, "fade": 3 },
+    { "name": "Hummingbird", "type": "Putter", "speed": 2, "glide": 4, "turn": 0, "fade": 1 },
+    { "name": "Hyena", "type": "Fairway driver", "speed": 9, "glide": 5, "turn": -2, "fade": 2 },
+    { "name": "Orca", "type": "Distance driver", "speed": 12, "glide": 5, "turn": -1.5, "fade": 2 },
+    { "name": "Sea Otter", "type": "Putter", "speed": 2, "glide": 3, "turn": 0, "fade": 2 },
+    { "name": "Tasmanian Devil", "type": "Fairway driver", "speed": 9, "glide": 4, "turn": 0, "fade": 2.5 },
+    { "name": "Tasmanian Devil V2", "type": "Fairway driver", "speed": 9, "glide": 4, "turn": 0, "fade": 4 }
   ]
 }
