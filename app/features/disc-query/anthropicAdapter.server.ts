@@ -14,7 +14,8 @@ const JSON_ONLY_INSTRUCTION =
 
 // Models that accept server-side refusal fallbacks. If one of them declines a request,
 // the API re-runs it on a fallback model in the same call. Other models (e.g. Haiku) don't
-// accept the parameter.
+// accept the parameter. This is an explicit allowlist: any model ID not listed here (a newer
+// model or a dated alias) runs without fallbacks, so add new fallback-capable IDs to it.
 const MODELS_WITH_FALLBACKS = new Set([
   'claude-opus-5-5',
   'claude-opus-5',
