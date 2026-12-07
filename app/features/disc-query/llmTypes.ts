@@ -5,7 +5,10 @@ export interface ChatParams {
   userMessage: string;
   history?: ChatMessage[];
   jsonMode?: boolean;
-  /** Honoured by OpenAI-compatible providers. Current Claude models reject it, so the Anthropic adapter ignores it. */
+  /**
+   * Honoured by OpenAI-compatible providers. Current Claude models reject it,
+   * so the Anthropic adapter ignores it.
+   */
   temperature?: number;
 }
 

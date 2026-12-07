@@ -9,7 +9,8 @@ export interface AnthropicConfig {
 const MAX_TOKENS = 16_000;
 
 const JSON_ONLY_INSTRUCTION =
-  'Respond with a single JSON object only: no prose before or after it, and no Markdown code fences.';
+  'Respond with a single JSON object only: ' +
+  'no prose before or after it, and no Markdown code fences.';
 
 // Models that accept server-side refusal fallbacks. If one of them declines a request,
 // the API re-runs it on a fallback model in the same call. Other models (e.g. Haiku) don't

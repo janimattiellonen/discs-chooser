@@ -14,7 +14,13 @@ export function createOpenAiCompatibleAdapter(config: OpenAiCompatibleConfig): L
 
   return {
     async chatComplete(params: ChatParams): Promise<string> {
-      const { systemPrompt, userMessage, history = [], jsonMode = false, temperature = 0.2 } = params;
+      const {
+        systemPrompt,
+        userMessage,
+        history = [],
+        jsonMode = false,
+        temperature = 0.2,
+      } = params;
 
       let completion;
       try {
