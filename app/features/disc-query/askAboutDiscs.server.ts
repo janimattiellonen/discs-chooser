@@ -24,10 +24,27 @@ const NO_STORES_ANSWER =
 
 function buildStoresAnswer(stores: StoreMatch[]): string {
   if (stores.length === 0) return NO_STORES_ANSWER;
-  const totalLocations = stores.reduce((sum, s) => sum + s.locations.length, 0);
+  const locations = stores.flatMap((s) => s.locations);
   const storeWord = stores.length === 1 ? 'store' : 'stores';
-  const locationWord = totalLocations === 1 ? 'location' : 'locations';
-  return `Here ${stores.length === 1 ? 'is' : 'are'} ${stores.length} disc golf ${storeWord} (${totalLocations} ${locationWord}). Tap a phone number to call, an email to send a message, or a map link to open Google Maps.`;
+  const locationWord = locations.length === 1 ? 'location' : 'locations';
+  const head = `Here ${stores.length === 1 ? 'is' : 'are'} ${stores.length} disc golf ${storeWord} (${locations.length} ${locationWord}).`;
+
+  const actions: string[] = [];
+  if (locations.some((l) => l.phone !== null)) {
+    actions.push('a phone number to call');
+  }
+  if (locations.some((l) => l.email !== null)) {
+    actions.push('an email to send a message');
+  }
+  if (locations.some((l) => l.streetAddress !== null || l.city !== null)) {
+    actions.push('a map link to open Google Maps');
+  }
+  const tap =
+    actions.length > 0 ? ` Tap ${actions.join(', ').replace(/, ([^,]*)$/, ', or $1')}.` : '';
+  const onlineOnly = stores.some((s) => s.locations.length === 0)
+    ? ' Stores without a listed location are online-only.'
+    : '';
+  return `${head}${tap}${onlineOnly}`;
 }
 
 function normalizeFilters(filters: DiscFilters): DiscFilters {
