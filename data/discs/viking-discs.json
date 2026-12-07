@@ -2,18 +2,18 @@
   "manufacturer": "Viking Discs",
   "plastics": ["Armor", "Ground", "Storm"],
   "discs": [
-    { "name": "Axe", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Barbarian", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Berserker", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Cosmos", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Fenrir", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Knife", "type": "Fairway driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Loki", "type": "Midrange", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Nordic Warrior", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Odin", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Ragnarok", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Rune", "type": "Putter", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Thunder God Thor", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null },
-    { "name": "Valhalla", "type": "Distance driver", "speed": null, "glide": null, "turn": null, "fade": null }
+    { "name": "Axe", "type": "Midrange", "speed": 4, "glide": 3, "turn": 0, "fade": 1 },
+    { "name": "Barbarian", "type": "Fairway driver", "speed": 7, "glide": 5, "turn": 0, "fade": 2 },
+    { "name": "Berserker", "type": "Distance driver", "speed": 10, "glide": 5, "turn": -3, "fade": 2 },
+    { "name": "Cosmos", "type": "Fairway driver", "speed": 7, "glide": 5, "turn": 0, "fade": 1 },
+    { "name": "Fenrir", "type": "Distance driver", "speed": 10, "glide": 4, "turn": 0, "fade": 3 },
+    { "name": "Knife", "type": "Putter", "speed": 2, "glide": 3, "turn": 0, "fade": 2 },
+    { "name": "Loki", "type": "Putter", "speed": 4, "glide": 2, "turn": 0, "fade": 4 },
+    { "name": "Nordic Warrior", "type": "Midrange", "speed": 4, "glide": 4, "turn": 0, "fade": 2 },
+    { "name": "Odin", "type": "Distance driver", "speed": 12, "glide": 5, "turn": -1, "fade": 3 },
+    { "name": "Ragnarok", "type": "Distance driver", "speed": 11, "glide": 5, "turn": -1, "fade": 2 },
+    { "name": "Rune", "type": "Putter", "speed": 2, "glide": 4, "turn": 0, "fade": 0 },
+    { "name": "Thunder God Thor", "type": "Distance driver", "speed": 14, "glide": 5, "turn": 0, "fade": 2 },
+    { "name": "Valhalla", "type": "Distance driver", "speed": 12, "glide": 5, "turn": 0, "fade": 2 }
   ]
 }
