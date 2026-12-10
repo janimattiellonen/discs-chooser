@@ -31,6 +31,30 @@ interface DiscDataFile {
   discs?: DiscEntry[];
 }
 
+interface StoreLocationEntry {
+  name: string | null;
+  location_type: 'physical' | 'online';
+  url: string | null;
+  street_address: string | null;
+  postal_code: string | null;
+  city: string | null;
+  country_code: string;
+  email: string | null;
+  phone: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  notes: string | null;
+}
+
+interface StoreDataFile {
+  name: string;
+  slug: string;
+  website_url: string | null;
+  description: string | null;
+  country_code: string;
+  locations: StoreLocationEntry[];
+}
+
 function quote(value: string): string {
   return `'${value.replace(/'/g, "''")}'`;
 }
@@ -56,6 +80,7 @@ function mapDiscType(displayType: string | null, file: string, discName: string)
 }
 
 const dataDir = path.join(import.meta.dirname, '..', '..', 'data', 'discs');
+const storesDataDir = path.join(import.meta.dirname, '..', '..', 'data', 'stores');
 
 export async function generateSeedQueries(): Promise<string[]> {
   const files = (await fs.readdir(dataDir))
@@ -64,6 +89,7 @@ export async function generateSeedQueries(): Promise<string[]> {
 
   const queries: string[] = [
     'TRUNCATE discs, plastics, manufacturers RESTART IDENTITY CASCADE;',
+    'TRUNCATE store_locations, stores RESTART IDENTITY CASCADE;',
   ];
 
   for (const file of files) {
@@ -102,6 +128,43 @@ export async function generateSeedQueries(): Promise<string[]> {
         `INSERT INTO discs (name, type, manufacturer_id, speed, glide, turn, fade) VALUES\n  ${values};`,
       );
     }
+  }
+
+  const storeFiles = (await fs.readdir(storesDataDir))
+    .filter((f) => f.endsWith('.json'))
+    .sort();
+
+  for (const file of storeFiles) {
+    const raw = await fs.readFile(path.join(storesDataDir, file), 'utf8');
+    const store: StoreDataFile = JSON.parse(raw);
+    const slug = quote(store.slug);
+
+    queries.push(
+      `INSERT INTO stores (name, slug, website_url, description, country_code) VALUES (` +
+        `${quote(store.name)}, ${slug}, ${sqlString(store.website_url)}, ` +
+        `${sqlString(store.description)}, ${quote(store.country_code)});`,
+    );
+
+    if (store.locations.length === 0) continue;
+
+    const values = store.locations
+      .map(
+        (loc) =>
+          `((SELECT id FROM stores WHERE slug = ${slug}), ` +
+          `${sqlString(loc.name)}, ${quote(loc.location_type)}::store_location_type, ` +
+          `${sqlString(loc.url)}, ${sqlString(loc.street_address)}, ` +
+          `${sqlString(loc.postal_code)}, ${sqlString(loc.city)}, ` +
+          `${quote(loc.country_code)}, ${sqlString(loc.email)}, ${sqlString(loc.phone)}, ` +
+          `${sqlNumber(loc.latitude)}, ${sqlNumber(loc.longitude)}, ${sqlString(loc.notes)})`,
+      )
+      .join(',\n  ');
+
+    queries.push(
+      `INSERT INTO store_locations (` +
+        `store_id, name, location_type, url, street_address, postal_code, city, ` +
+        `country_code, email, phone, latitude, longitude, notes` +
+        `) VALUES\n  ${values};`,
+    );
   }
 
   return queries;

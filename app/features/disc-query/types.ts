@@ -1,4 +1,4 @@
-import type { DiscType } from '../../db/types';
+import type { DiscType, StoreLocationType } from '../../db/types';
 
 export type PlasticTier = 'baseline' | 'premium' | 'special';
 export type Stability = 'overstable' | 'stable' | 'understable';
@@ -11,7 +11,11 @@ export type UseCase =
   | 'control'
   | 'approach';
 
-export type QueryIntent = 'recommend_discs' | 'describe_plastics' | 'describe_discs';
+export type QueryIntent =
+  | 'recommend_discs'
+  | 'describe_plastics'
+  | 'describe_discs'
+  | 'find_stores';
 
 export interface DiscFilters {
   intent: QueryIntent;
@@ -48,10 +52,29 @@ export interface PlasticMatch {
   manufacturer: string;
 }
 
+export interface StoreLocationMatch {
+  name: string | null;
+  locationType: StoreLocationType;
+  url: string | null;
+  streetAddress: string | null;
+  postalCode: string | null;
+  city: string | null;
+  countryCode: string;
+  email: string | null;
+  phone: string | null;
+}
+
+export interface StoreMatch {
+  name: string;
+  websiteUrl: string | null;
+  locations: StoreLocationMatch[];
+}
+
 export interface AskResult {
   filters: DiscFilters;
   discs: DiscMatch[];
   plastics: PlasticMatch[];
+  stores: StoreMatch[];
   fallbackUsed: boolean;
   answer: string;
 }

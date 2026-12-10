@@ -15,7 +15,7 @@ Output ONLY a JSON object matching the schema below. No prose, no markdown fence
 
 SCHEMA (all fields required; use null when the user did not specify):
 {
-  "intent":        "recommend_discs" | "describe_plastics" | "describe_discs",
+  "intent":        "recommend_discs" | "describe_plastics" | "describe_discs" | "find_stores",
   "manufacturer":  string | null,
   "disc_names":    string[] | null,
   "speed_min":     number | null,
@@ -58,6 +58,12 @@ INTENT CLASSIFICATION (always set):
   (category, stability, use case, speed, plastic preference) but did NOT name specific
   disc models. Plastic preferences may appear as a constraint but are not the subject.
   Examples: "Suggest a beginner putter", "Best Innova distance drivers in Star plastic"
+- "find_stores": the user is asking where to buy discs, for store/shop locations,
+  contact details, or addresses of disc golf retailers. Set all other filter fields
+  to null in this case (no disc/plastic filtering applies).
+  Examples: "Where can I buy these?", "Show me disc golf stores", "List the stores",
+  "Mistä voi ostaa kiekkoja?", "What disc golf shops are there in Finland?",
+  "Give me the contact info for the stores"
 
 DISC NAMES
 - Set disc_names ONLY when intent is "describe_discs".
@@ -165,7 +171,13 @@ User: "Show me Innova fairway drivers with fade less than 3"
 Output: {"intent":"recommend_discs","manufacturer":"Innova","disc_names":null,"speed_min":null,"speed_max":null,"fade_max":2.5,"category":"fairway_driver","stability":null,"plastic_tier":null,"plastic_line":null,"use_case":null,"limit":10}
 
 User: "Compare the Buzzz and the Mako3"
-Output: {"intent":"describe_discs","manufacturer":null,"disc_names":["Buzzz","Mako3"],"speed_min":null,"speed_max":null,"category":null,"stability":null,"plastic_tier":null,"plastic_line":null,"use_case":null,"limit":10}`;
+Output: {"intent":"describe_discs","manufacturer":null,"disc_names":["Buzzz","Mako3"],"speed_min":null,"speed_max":null,"category":null,"stability":null,"plastic_tier":null,"plastic_line":null,"use_case":null,"limit":10}
+
+User: "Where can I buy these discs?"
+Output: {"intent":"find_stores","manufacturer":null,"disc_names":null,"speed_min":null,"speed_max":null,"glide_min":null,"glide_max":null,"turn_min":null,"turn_max":null,"fade_min":null,"fade_max":null,"category":null,"stability":null,"plastic_tier":null,"plastic_line":null,"use_case":null,"limit":10}
+
+User: "Show me disc golf stores in Finland"
+Output: {"intent":"find_stores","manufacturer":null,"disc_names":null,"speed_min":null,"speed_max":null,"glide_min":null,"glide_max":null,"turn_min":null,"turn_max":null,"fade_min":null,"fade_max":null,"category":null,"stability":null,"plastic_tier":null,"plastic_line":null,"use_case":null,"limit":10}`;
 
 const VALID_CATEGORIES: ReadonlySet<DiscType> = new Set([
   'putter',
@@ -200,6 +212,7 @@ const VALID_INTENTS: ReadonlySet<QueryIntent> = new Set([
   'recommend_discs',
   'describe_plastics',
   'describe_discs',
+  'find_stores',
 ]);
 
 function pickStringArray(value: unknown): string[] | null {

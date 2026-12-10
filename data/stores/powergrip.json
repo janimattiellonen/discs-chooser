@@ -1,0 +1,79 @@
+{
+  "name": "Powergrip",
+  "slug": "powergrip",
+  "website_url": "https://powergrip.fi",
+  "description": null,
+  "country_code": "FI",
+  "locations": [
+    {
+      "name": "Powergrip Helsinki",
+      "location_type": "physical",
+      "url": "https://powergrip.fi/",
+      "street_address": "Takkatie 18",
+      "postal_code": "00370",
+      "city": "Helsinki",
+      "country_code": "FI",
+      "email": "helsinki@powergrip.fi",
+      "phone": "+358 400 268 182",
+      "latitude": null,
+      "longitude": null,
+      "notes": null
+    },
+    {
+      "name": "Powergrip Turku",
+      "location_type": "physical",
+      "url": "https://powergrip.fi/",
+      "street_address": "Lonttistentie 12",
+      "postal_code": "20100",
+      "city": "Turku",
+      "country_code": "FI",
+      "email": "turku@powergrip.fi",
+      "phone": "+358 44 243 4925",
+      "latitude": null,
+      "longitude": null,
+      "notes": null
+    },
+    {
+      "name": "Powergrip Tampere",
+      "location_type": "physical",
+      "url": "https://powergrip.fi/",
+      "street_address": "Teiskontie 61",
+      "postal_code": "33560",
+      "city": "Tampere",
+      "country_code": "FI",
+      "email": "tampere@powergrip.fi",
+      "phone": "+358 44 989 8986",
+      "latitude": null,
+      "longitude": null,
+      "notes": null
+    },
+    {
+      "name": "Powergrip Oulu",
+      "location_type": "physical",
+      "url": "https://powergrip.fi/",
+      "street_address": "Latokartanontie 1",
+      "postal_code": "90150",
+      "city": "Oulu",
+      "country_code": "FI",
+      "email": "oulu@powergrip.fi",
+      "phone": "+358 45 271 8818",
+      "latitude": null,
+      "longitude": null,
+      "notes": null
+    },
+    {
+      "name": "Powergrip Kuopio",
+      "location_type": "physical",
+      "url": "https://powergrip.fi/",
+      "street_address": "Kiekkotie 4",
+      "postal_code": "70200",
+      "city": "Kuopio",
+      "country_code": "FI",
+      "email": "kuopio@powergrip.fi",
+      "phone": "+358 45 601 9055",
+      "latitude": null,
+      "longitude": null,
+      "notes": null
+    }
+  ]
+}

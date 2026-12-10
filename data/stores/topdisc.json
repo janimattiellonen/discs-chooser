@@ -1,0 +1,23 @@
+{
+  "name": "Topdisc",
+  "slug": "topdisc",
+  "website_url": "https://topdisc.fi",
+  "description": null,
+  "country_code": "FI",
+  "locations": [
+    {
+      "name": "Topdisc Helsinki",
+      "location_type": "physical",
+      "url": "https://topdisc.fi/",
+      "street_address": "Lyhtytie 6 C",
+      "postal_code": "00750",
+      "city": "Helsinki",
+      "country_code": "FI",
+      "email": "info@topdisc.fi",
+      "phone": "+358 40 767 3595",
+      "latitude": null,
+      "longitude": null,
+      "notes": null
+    }
+  ]
+}
